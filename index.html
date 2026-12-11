@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodRush | Food Delivery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+<header>
+<nav class="navbar">
+    <h2 class="logo">
+        <i class="fa-solid fa-utensils"></i> FoodRush
+    </h2>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#popular">Popular Food</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+    </ul>
+    <div class="nav-right">
+        <div class="cart" onclick="showCart()">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Cart (<span id="cartCount">0</span>)
+        </div>
+        <button class="login-btn" onclick="openLogin()">Login</button>
+        <button class="hamburger" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+</nav>
+</header>
+<div class="cart-popup" id="cartPopup">
+    <h3> Your Cart</h3>
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotal">Total: ₹0</div>
+    <button class="close-cart" onclick="closeCart()">Close</button>
+</div>
+<div class="login-modal" id="loginModal">
+    <div class="login-box">
+        <h2>Welcome to FoodRush</h2>
+        <form onsubmit="loginUser(event)">
+            <input type="text" id="username" placeholder="Enter your name" required>
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Login</button>
+        </form>
+        <button class="close-login" onclick="closeLogin()">Close</button>
+    </div>
+</div>
+<section class="hero" id="home">
+    <div class="hero-text">
+        <p class="small-title">FAST & FRESH DELIVERY</p>
+        <h1>Delicious food<br>delivered to you</h1>
+        <p>
+            Order your favorite food from the best restaurants
+            and enjoy it at your doorstep.
+        </p>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for food...">
+            <button onclick="searchFood()">Search</button>
+        </div>
+        <button class="order-btn" onclick="goToFood()">
+            Order Now <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+    <div class="hero-image">
+        <img src="1.jpg" alt="Fresh food bowl">
+    </div>
+</section>
+<section class="categories" id="categories">
+    <div class="section-heading">
+        <h2>Explore Food Categories</h2>
+        <p>Choose your favorite food</p>
+    </div>
+    <div class="category-list">
+        <div class="category" onclick="filterFood('pizza')">
+            <i class="fa-solid fa-pizza-slice"></i>
+            <h3>Pizza</h3>
+        </div>
+        <div class="category" onclick="filterFood('burger')">
+            <i class="fa-solid fa-burger"></i>
+            <h3>Burger</h3>
+        </div>
+        <div class="category" onclick="filterFood('biryani')">
+            <i class="fa-solid fa-bowl-rice"></i>
+            <h3>Biryani</h3>
+        </div>
+        <div class="category" onclick="filterFood('chinese')">
+            <i class="fa-solid fa-bowl-food"></i>
+            <h3>Chinese</h3>
+        </div>
+        <div class="category" onclick="filterFood('dessert')">
+            <i class="fa-solid fa-ice-cream"></i>
+            <h3>Desserts</h3>
+        </div>
+    </div>
+</section>
+<section class="about" id="about">
+    <div class="about-content">
+        <p class="small-title">ABOUT FOODRUSH</p>
+        <h2>Good Food, Happy Moments</h2>
+        <p>
+            FoodRush makes ordering your favorite food
+            simple, quick and convenient.
+        </p>
+        <p>
+            From delicious meals to doorstep delivery,
+            we connect great food with happy customers.
+        </p>
+        <button class="order-btn" onclick="goToFood()">Explore Food</button>
+    </div>
+    <div class="about-images">
+        <img class="about-image main-image"
+        src="2.jpg"
+        alt="Restaurant dining">
+        <img class="about-image small-image"
+        src="3.jpg"
+        alt="Restaurant food">
+    </div>
+</section>
+<section class="popular-food" id="popular">
+    <div class="section-heading">
+        <h2>Popular Food</h2>
+        <p>Our customers' favorite dishes</p>
+    </div>
+    <div class="filter-buttons">
+        <button class="active" onclick="filterFood('all',this)">All</button>
+        <button onclick="filterFood('burger',this)">Burger</button>
+        <button onclick="filterFood('pizza',this)">Pizza</button>
+        <button onclick="filterFood('biryani',this)">Biryani</button>
+        <button onclick="filterFood('chinese',this)">Chinese</button>
+        <button onclick="filterFood('dessert',this)">Desserts</button>
+
+    </div>
+    <div class="food-list">
+        <div class="food-card" data-name="burger">
+            <img src="4.jpg" alt="Classic burger">
+            <button class="like-btn" onclick="toggleLike(this)">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+            <h3>Classic Cheese Burger</h3>
+            <p>Delicious burger with cheese and fresh vegetables.</p>
+            <div class="food-bottom">
+                <span>₹199</span>
+                <button class="add-cart-btn" onclick="addToCart('Classic Cheese Burger',199,this)">
+                    Add to Cart +
+                </button>
+            </div>
+        </div>
+        <div class="food-card" data-name="pizza">
+            <img src="5.jpg" alt="Vegetable pizza">
+            <button class="like-btn" onclick="toggleLike(this)">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+            <h3>Veggie Supreme Pizza</h3>
+            <p>Fresh pizza with delicious toppings and cheese.</p>
+            <div class="food-bottom">
+                <span>₹249</span>
+                <button class="add-cart-btn" onclick="addToCart('Veggie Supreme Pizza',249,this)">
+                    Add to Cart +
+                </button>
+            </div>
+        </div>
+        <div class="food-card" data-name="biryani">
+            <img src="6.jpg" alt="Chicken biryani">
+            <button class="like-btn" onclick="toggleLike(this)">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+            <h3>Chicken Dum Biryani</h3>
+            <p>Authentic aromatic biryani with rich spices.</p>
+            <div class="food-bottom">
+                <span>₹229</span>
+                <button class="add-cart-btn" onclick="addToCart('Chicken Dum Biryani',229,this)">
+                    Add to Cart +
+                </button>
+            </div>
+        </div>
+        <div class="food-card" data-name="chinese">
+            <img src="7.jpg" alt="Noodles">
+            <button class="like-btn" onclick="toggleLike(this)">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+            <h3>Hakka Noodles</h3>
+            <p>Delicious stir-fried noodles with vegetables.</p>
+            <div class="food-bottom">
+                <span>₹179</span>
+                <button class="add-cart-btn" onclick="addToCart('Hakka Noodles',179,this)">
+                    Add to Cart +
+                </button>
+            </div>
+        </div>
+        <div class="food-card" data-name="dessert">
+            <img src="8....jpg" alt="Chocolate cake">
+            <button class="like-btn" onclick="toggleLike(this)">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+            <h3>Chocolate Cake</h3>
+            <p>Rich and soft chocolate cake for sweet cravings.</p>
+            <div class="food-bottom">
+                <span>₹149</span>
+                <button class="add-cart-btn" onclick="addToCart('Chocolate Cake',149,this)">
+                    Add to Cart +
+                </button>
+            </div>
+        </div>
+        <div class="food-card" data-name="burger">
+            <img src="9...jpg" alt="Double burger">
+            <button class="like-btn" onclick="toggleLike(this)">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+            <h3>Double Patty Burger</h3>
+            <p>Double layer burger with fresh ingredients.</p>
+            <div class="food-bottom">
+                <span>₹219</span>
+                <button class="add-cart-btn" onclick="addToCart('Double Patty Burger',219,this)">
+                    Add to Cart +
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="offer">
+    <p>LIMITED TIME OFFER</p>
+    <h2>Get 20% OFF on your first order!</h2>
+    <p>Enjoy delicious food at special prices.</p>
+    <p class="code">Use Code: FOOD20</p>
+    <button onclick="goToFood()">Order Now</button>
+</section>
+<section class="testimonials" id="testimonials">
+    <div class="section-heading">
+        <h2>What Our Customers Say</h2>
+        <p>Real experiences from our happy FoodRush customers.</p>
+    </div>
+    <div class="testimonial-list">
+        <div class="testimonial">
+            <img src="10.jpg" alt="Customer">
+            <h3>Rahul Sharma</h3>
+            <h4>Food Lover</h4>
+            <p>Fast delivery and delicious food every time.</p>
+            <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+        </div>
+        <div class="testimonial">
+            <img src="11.jpg" alt="Customer">
+            <h3>Priya Nair</h3>
+            <h4>Regular Customer</h4>
+            <p>FoodRush makes ordering food simple .</p>
+            <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+        </div>
+        <div class="testimonial">
+            <img src="12.jpg" alt="Customer">
+            <h3>Arjun Kumar</h3>
+            <h4>Food Enthusiast</h4>
+            <p>Great food choices and very quick delivery.</p>
+            <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+        </div>
+        <div class="testimonial">
+            <img src="13.jpg" alt="Customer">
+            <h3>Sneha Reddy</h3>
+            <h4>Happy Customer</h4>
+            <p>The food arrived fresh, hot and on time.</p>
+            <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+        </div>
+    </div>
+</section>
+<footer>
+    <div class="footer-content">
+        <div class="footer-about">
+            <h2><i class="fa-solid fa-utensils"></i> FoodRush</h2>
+            <p>
+                Delicious food delivered to your door.
+                Fresh meals, quick delivery and happy moments.
+            </p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <p><a href="#home">Home</a></p>
+            <p><a href="#categories">Categories</a></p>
+            <p><a href="#about">About</a></p>
+            <p><a href="#popular">Popular Food</a></p>
+            <p><a href="#testimonials">Testimonials</a></p>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <p><i class="fa-solid fa-envelope"></i> foodrush@gmail.com</p>
+            <p><i class="fa-solid fa-phone"></i> +917995261219</p>
+            <p><i class="fa-solid fa-location-dot"></i> Bangalore</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 FoodRush. All rights reserved.
+    </div>
+</footer>
+</body>
+</html>
